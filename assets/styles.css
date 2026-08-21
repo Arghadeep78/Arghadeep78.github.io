@@ -123,8 +123,8 @@ html[data-theme="dark"] .orb{opacity:.22}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.02em}
 .brand-mark{
   width:34px;height:34px;border-radius:10px;flex:none;
-  background:linear-gradient(135deg,var(--accent-2),var(--accent-3));
-  color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.02em;
+  background:#bae6fd;
+  color:#000;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.02em;
   box-shadow:0 4px 14px rgba(14,165,233,.32);
 }
 .brand-mark-svg{width:18px;height:18px}
@@ -268,12 +268,21 @@ html[data-theme="dark"] .portrait-fallback{background:linear-gradient(150deg,#0E
 .sec-num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
 .sec-title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.035em;line-height:1.1}
 .sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--border-strong),transparent)}
+.sec-head .hero-status{align-self:center;margin-top:0}
 .status-pill{
   display:inline-flex;align-items:center;gap:8px;flex:none;
   padding:7px 14px;border-radius:100px;border:1px solid var(--border-strong);
   background:var(--surface);font-size:12.5px;font-weight:600;color:var(--text-muted);
   white-space:nowrap;
 }
+.hero-status{
+  align-self:flex-start;margin-top:12px;z-index:2;
+  border-width:2px;border-color:#EF7A6C;
+  background:var(--pill-bg);
+  color:var(--ink);
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+.hero-status .dot{background:#EF7A6C}
 
 .card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
@@ -675,6 +684,10 @@ html[data-theme="dark"] .doc{background:var(--surface-solid)}
 .dd-exp-h .dd-ring{width:84px;height:84px;right:10px;top:10px}
 .dd-exp-h .dd-sm{width:18px;height:18px;right:20px;top:66px}
 .dd-exp-h .dd-sm2{width:11px;height:11px;right:64px;top:16px}
+.dd-quote{right:-14px;top:14px;width:82px;height:82px}
+.dd-quote .dd-ring{width:68px;height:68px;right:12px;top:12px}
+.dd-quote .dd-sm{width:9px;height:9px;right:58px;top:6px}
+.dd-quote .dd-sm2{display:none}
 html[data-theme="dark"] .dd-ring{opacity:.4}
 html[data-theme="dark"] .dd-sm{opacity:.2}
 html[data-theme="dark"] .dd-sm2{opacity:.3}
@@ -776,6 +789,22 @@ html[data-theme="dark"] .bx-quote mark{background:color-mix(in srgb,var(--accent
       "connect connect";
   }
   .bx-portrait{min-height:340px}
+  /* Between the mobile and desktop breakpoints the card no longer has
+     spare height for margin-top:auto to push against, so it crowds the
+     quote above it. Pin it top-right like the mobile layout instead. */
+  .pill-link{position:absolute;top:26px;right:26px;margin-top:0;z-index:2}
+}
+@media (min-width:786px) and (max-width:845px){
+  /* Narrow band where the pinned-corner terminal is wide enough relative
+     to the card to run under the quote text. Reserve room so it wraps
+     clear instead of being covered. */
+  .hero-quote{max-width:60%}
+}
+@media (max-width:780px){
+  /* Below 780px the card is too narrow for the mock terminal to stay
+     pinned to the corner without clipping or overlapping the quote.
+     Stack it under the copy instead, same as the phone layout. */
+  .term{position:relative;right:auto;bottom:auto;margin:18px -26px -26px;width:auto;border-radius:22px 22px 0 0;transform:none}
 }
 @media (max-width:640px){
   .bento-wrap{padding-top:82px}
@@ -784,7 +813,8 @@ html[data-theme="dark"] .bx-quote mark{background:color-mix(in srgb,var(--accent
   .bx{padding:21px;border-radius:22px}
   .bx-portrait{padding:0}
   .bx-hero{min-height:330px}
-  .term{right:-10px;bottom:-12px}
+  .pill-link{position:absolute;top:21px;right:21px;margin-top:0;z-index:2}
+  .term{position:relative;right:auto;bottom:auto;margin:18px -21px -21px;width:auto;border-radius:22px 22px 0 0;transform:none}
   .bx-connect{flex-direction:column;align-items:stretch;justify-content:center;gap:16px;}
   .bx-connect .c-left{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
   .bx-connect .c-direct{gap:6px;}
