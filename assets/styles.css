@@ -602,6 +602,7 @@ html[data-theme="dark"] .doc{background:var(--surface-solid)}
 .portrait-ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .bx-portrait.is-empty .portrait-ph{display:flex}
 .bx-proj{grid-area:proj;justify-content:flex-start}
+.bx-proj .bx-big{letter-spacing:.02em}
 .bx-edu{grid-area:edu}
 .bx-resume{grid-area:resume}
 /* Kicker pinned top-left; text and doc mock share a row below it, centred
