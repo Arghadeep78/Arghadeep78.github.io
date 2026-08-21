@@ -1,0 +1,49 @@
+<!-- ============ AWARDS ============ -->
+<section class="section" id="awards">
+  <div class="sec-doodle dd-cluster dd-awards" aria-hidden="true">
+    <span class="dd dd-ring"></span><span class="dd dd-sm"></span>
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Awards &amp; Achievements</h2>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><strong>1725 / 1835</strong><span>Codeforces Expert · CodeChef 4★</span></div>
+      <div class="stat"><strong>475+</strong><span>LeetCode problems solved</span></div>
+      <div class="stat"><strong>6,549 / 8,515</strong><span>JEE 2023 AIR — Mains / Advanced</span></div>
+      <div class="stat"><strong>NTSE · KVPY</strong><span>National scholar — KVPY AIR 399</span></div>
+    </div>
+
+    <div class="award-grid">
+      <div class="card award reveal">
+        <div class="aw-ico">🏆</div>
+        <h3>Competitive Programming</h3>
+        <p>Expert on <b>Codeforces</b> (rating 1725, handle <code>magnom</code>) and 4-Star on <b>CodeChef</b> (rating 1835). <b>475+ problems solved</b> on LeetCode.</p>
+      </div>
+      <div class="card award reveal">
+        <div class="aw-ico">🎯</div>
+        <h3>JEE 2023</h3>
+        <p>AIR <b>6,549</b> in Mains — top 0.5% of 1M+ candidates — and AIR <b>8,515</b> in Advanced.</p>
+      </div>
+      <div class="card award reveal">
+        <div class="aw-ico">📐</div>
+        <h3>WBJEE 2023</h3>
+        <p>Secured AIR <b>159</b> out of approximately 124,000 candidates.</p>
+      </div>
+      <div class="card award reveal">
+        <div class="aw-ico">🎓</div>
+        <h3>Scholarships</h3>
+        <p>AIR <b>399</b> in KVPY SA 2022; awarded the <b>NTSE 2021</b> scholarship by NCERT.</p>
+      </div>
+      <div class="card award reveal">
+        <div class="aw-ico">🚀</div>
+        <h3>Smart India Hackathon 2025</h3>
+        <p><b>National Finalist</b> — national top 5, one of only 2 qualifying campus teams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+

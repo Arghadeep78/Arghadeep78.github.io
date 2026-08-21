@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#EEE9DF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12181F" media="(prefers-color-scheme: dark)" />
+<title>About — Arghadeep Ghosh</title>
+<meta name="description" content="Dual-degree student at IIT Kharagpur working on concurrency, caching, and AI infrastructure." />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://arghadeep.me/about/" />
+<meta property="og:title" content="About — Arghadeep Ghosh" />
+<meta property="og:description" content="Dual-degree student at IIT Kharagpur working on concurrency, caching, and AI infrastructure." />
+<meta property="og:image" content="https://arghadeep.me/assets/images/og-image.png" />
+<meta property="og:site_name" content="Arghadeep Ghosh" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About — Arghadeep Ghosh" />
+<meta name="twitter:description" content="Dual-degree student at IIT Kharagpur working on concurrency, caching, and AI infrastructure." />
+<meta name="twitter:image" content="https://arghadeep.me/assets/images/og-image.png" />
+
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/styles.css" />
+<link rel="canonical" href="https://arghadeep.me/about/" />
+</head>
+<body class="page-sub">
+
+<div class="grain" aria-hidden="true"></div>
+<div class="orbs" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../" aria-label="Home">
+      <span class="brand-mark">AG</span>
+      <span class="brand-name">Arghadeep Ghosh</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../about/" class="active">About</a>
+      <a href="../experience/">Experience</a>
+      <a href="../projects/">Projects</a>
+      <a href="../skills/">Skills</a>
+      <a href="../awards/">Awards</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme" title="Toggle theme">
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1z"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="../about/" class="active">About</a>
+  <a href="../experience/">Experience</a>
+  <a href="../projects/">Projects</a>
+  <a href="../skills/">Skills</a>
+  <a href="../awards/">Awards</a>
+  <a href="../contact/">Contact</a>
+</div>
+
+<main id="main">
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="sec-doodle dd-cluster dd-about" aria-hidden="true">
+    <span class="dd dd-ring"></span><span class="dd dd-sm"></span>
+  </div>
+  <div class="wrap">
+      <a class="back-home" href="../"><svg viewBox="0 0 24 24"><path d="M19 12H6M12 19l-7-7 7-7"/></svg> Home</a>
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About</h2>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="lead">
+          I'm a dual-degree student at <strong>IIT Kharagpur</strong> who likes problems where correctness
+          and throughput pull against each other — concurrency, caching, consensus, and the messy
+          middle where AI systems meet real infrastructure.
+        </p>
+        <p>
+          Most of what I build is backend: a Redis-compatible server written from scratch in C++17,
+          a CRDT-backed collaborative workspace that survives eight people editing at once, and an
+          AI interview platform that keeps its latency budget by falling back across three LLM tiers.
+          I care about the numbers — <em>1.2s to 700ms</em>, <em>90% fewer writes</em>, <em>1,000+ concurrent connections</em>.
+        </p>
+        <p>
+          Away from the editor I compete: <strong>Expert on Codeforces</strong> (1725), 4-star on CodeChef,
+          and a national finalist at Smart India Hackathon 2025.
+        </p>
+      </div>
+
+      <aside class="about-side reveal">
+        <div class="card info-card">
+          <h3>Education</h3>
+          <ul class="edu-list">
+            <li>
+              <div class="edu-top"><strong>IIT Kharagpur</strong><span class="tag">2028</span></div>
+              <p>B.Tech Chemical Engineering + M.Tech Finance, 5Y — CGPA 8.87/10</p>
+            </li>
+            <li>
+              <div class="edu-top"><strong>Narayana School, New Town</strong><span class="tag">2023</span></div>
+              <p>Class XII, CBSE — 91.2%</p>
+            </li>
+            <li>
+              <div class="edu-top"><strong>Calcutta Boys' School</strong><span class="tag">2021</span></div>
+              <p>Class X, ICSE — 97.8%</p>
+            </li>
+          </ul>
+        </div>
+        <div class="card info-card">
+          <h3>Currently</h3>
+          <ul class="dot-list">
+            <li>Building distributed + AI-agent systems</li>
+            <li>Competitive programming (CF / CodeChef)</li>
+            <li>Open to SDE internships, Summer 2027</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year"></span> Arghadeep Ghosh</p>
+    <p class="footer-meta">Built from scratch — Kharagpur, India</p>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

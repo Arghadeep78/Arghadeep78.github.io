@@ -1,0 +1,12 @@
+<!-- ============ SKILLS ============ -->
+<section class="section alt" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Skills</h2>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+

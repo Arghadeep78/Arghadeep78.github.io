@@ -1,0 +1,60 @@
+<!-- ============ EXPERIENCE ============ -->
+<section class="section alt" id="experience">
+  <div class="sec-doodle dd-cluster dd-exp" aria-hidden="true">
+    <span class="dd dd-ring"></span><span class="dd dd-sm"></span>
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Experience</h2>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <div class="tl-marker"><span></span></div>
+        <div class="tl-body card">
+          <div class="tl-head">
+            <div>
+              <h3>Full Stack Development Intern</h3>
+              <p class="org">Webyalaya</p>
+            </div>
+            <span class="period">Dec 2025 — Feb 2026</span>
+          </div>
+          <ul class="bullets">
+            <li>Built an async pipeline on <b>AWS ECS</b> (NestJS, Prisma, Redis, BullMQ), cutting API response from <b>1.2s to 700ms</b>.</li>
+            <li>Crafted an EC2 observability stack using <b>Prometheus, Grafana, and Sentry</b> for real-time monitoring and support.</li>
+            <li>Engineered a fault-tolerant idempotent <b>Razorpay</b> integration with webhook fallbacks and atomic DB operations.</li>
+            <li>Built Google Calendar sync via <b>Clerk OAuth</b> and throttled Web Speech API transcription, cutting network calls <b>60%</b>.</li>
+          </ul>
+          <div class="chips">
+            <span>NestJS</span><span>Prisma</span><span>Redis</span><span>BullMQ</span><span>AWS ECS</span><span>Prometheus</span><span>Grafana</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-marker"><span></span></div>
+        <div class="tl-body card">
+          <div class="tl-head">
+            <div>
+              <h3>National Finalist</h3>
+              <p class="org">Smart India Hackathon (SIH) 2025</p>
+            </div>
+            <span class="period">Dec 2025</span>
+          </div>
+          <ul class="bullets">
+            <li>Led a 6-member team developing a crop-residue logistics platform; qualified as <b>1 of 2 campus teams</b>, national top 5.</li>
+            <li>Built a weather-aware routing engine with <b>K-Means, 2-opt TSP</b>, and Google Maps API for dynamic order insertion.</li>
+            <li>Built a multithreaded IoT telemetry simulator streaming fleet metrics at <b>1,000+ events/sec</b> via Redis Pub/Sub.</li>
+            <li>Designed an OTP-secured delivery workflow using Redis-backed codes (10-min TTL) with JWT validation.</li>
+          </ul>
+          <div class="chips">
+            <span>K-Means</span><span>2-opt TSP</span><span>Redis Pub/Sub</span><span>Google Maps API</span><span>JWT</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+

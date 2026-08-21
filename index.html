@@ -3,27 +3,30 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#EEE9DF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12181F" media="(prefers-color-scheme: dark)" />
 <title>Arghadeep Ghosh — Software Developer</title>
-<meta name="description" content="Arghadeep Ghosh — Software developer and AI/ML enthusiast at IIT Kharagpur, building backend systems, distributed infrastructure, and AI agents." />
+<meta name="description" content="Software developer and AI/ML enthusiast at IIT Kharagpur, building backend systems, distributed infrastructure, and AI agents." />
 
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://arghadeep.dev/" />
+<meta property="og:url" content="https://arghadeep.me/" />
 <meta property="og:title" content="Arghadeep Ghosh — Software Developer" />
-<meta property="og:description" content="Backend systems, distributed infrastructure, and AI agents. M.Tech Dual Degree at IIT Kharagpur." />
-<meta property="og:image" content="assets/images/og-image.png" />
+<meta property="og:description" content="Software developer and AI/ML enthusiast at IIT Kharagpur, building backend systems, distributed infrastructure, and AI agents." />
+<meta property="og:image" content="https://arghadeep.me/assets/images/og-image.png" />
 <meta property="og:site_name" content="Arghadeep Ghosh" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Arghadeep Ghosh — Software Developer" />
-<meta name="twitter:description" content="Backend systems, distributed infrastructure, and AI agents." />
-<meta name="twitter:image" content="assets/images/og-image.png" />
+<meta name="twitter:description" content="Software developer and AI/ML enthusiast at IIT Kharagpur, building backend systems, distributed infrastructure, and AI agents." />
+<meta name="twitter:image" content="https://arghadeep.me/assets/images/og-image.png" />
 
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/styles.css" />
+<link rel="canonical" href="https://arghadeep.me/" />
 </head>
-<body>
+<body class="page-home">
 
 <div class="grain" aria-hidden="true"></div>
 <div class="orbs" aria-hidden="true">
@@ -37,319 +40,183 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a class="brand" href="#home" aria-label="Home">
+    <a class="brand" href="" aria-label="Home">
       <span class="brand-mark">AG</span>
       <span class="brand-name">Arghadeep Ghosh</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#awards">Awards</a>
-      <a href="#contact">Contact</a>
+      <a href="about/">About</a>
+      <a href="experience/">Experience</a>
+      <a href="projects/">Projects</a>
+      <a href="skills/">Skills</a>
+      <a href="awards/">Awards</a>
+      <a href="contact/">Contact</a>
     </nav>
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme" title="Toggle theme">
         <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg>
         <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.7 8.7 0 1 0 11.1 11.1z"/></svg>
       </button>
-      <a class="btn btn-sm" href="Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#about">About</a>
-  <a href="#experience">Experience</a>
-  <a href="#projects">Projects</a>
-  <a href="#skills">Skills</a>
-  <a href="#awards">Awards</a>
-  <a href="#contact">Contact</a>
-  <a href="Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+  <a href="about/">About</a>
+  <a href="experience/">Experience</a>
+  <a href="projects/">Projects</a>
+  <a href="skills/">Skills</a>
+  <a href="awards/">Awards</a>
+  <a href="contact/">Contact</a>
 </div>
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow reveal"><span class="dot"></span> Available for Summer 2027 internships</p>
-      <h1 class="hero-title reveal">
-        <span class="line">Arghadeep</span>
-        <span class="line accent">Ghosh</span>
-      </h1>
-      <p class="hero-sub reveal">
-        Software developer and AI/ML enthusiast at <strong>IIT Kharagpur</strong>. I build
-        <em>backend systems</em>, <em>distributed infrastructure</em>, and <em>AI agents</em> —
-        the kind that stay fast when things get concurrent.
-      </p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-primary" href="#projects">View my work <svg viewBox="0 0 24 24" class="arr"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
-      </div>
-      <div class="hero-socials reveal">
-        <a href="https://github.com/Arghadeep78" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" class="fill"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/arghadeep-ghosh-kgp/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" class="fill"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 21.5h5.16V9.2H2.4v12.3zM9.9 9.2h4.95v1.68h.07c.69-1.24 2.37-2.55 4.88-2.55 5.22 0 6.18 3.3 6.18 7.6v7.57h-5.15v-6.71c0-1.6-.03-3.66-2.3-3.66-2.3 0-2.65 1.74-2.65 3.54v6.83H9.9V9.2z"/></svg>
-        </a>
-        <a href="https://leetcode.com/u/magnom78/" target="_blank" rel="noopener" aria-label="LeetCode">
-          <svg viewBox="0 0 24 24" class="fill"><path d="M13.48 2.4a1.4 1.4 0 0 1 2 1.96l-2.6 2.66 4.9 4.9a1.4 1.4 0 1 1-2 1.98l-4.9-4.9-3.3 3.36a2.6 2.6 0 0 0 0 3.66l3.3 3.34a2.6 2.6 0 0 0 3.68 0l2.06-2.1a1.4 1.4 0 1 1 2 1.96l-2.06 2.1a5.4 5.4 0 0 1-7.66 0l-3.3-3.34a5.4 5.4 0 0 1 0-7.6l7.88-8zM20.6 12.6h-6.3a1.4 1.4 0 1 1 0-2.8h6.3a1.4 1.4 0 1 1 0 2.8z"/></svg>
-        </a>
-        <a href="https://codeforces.com/profile/magnom" target="_blank" rel="noopener" aria-label="Codeforces">
-          <svg viewBox="0 0 24 24" class="fill"><path d="M4.5 7.5A1.5 1.5 0 0 1 6 9v10.5A1.5 1.5 0 0 1 4.5 21h-3A1.5 1.5 0 0 1 0 19.5V9a1.5 1.5 0 0 1 1.5-1.5h3zm9-4.5A1.5 1.5 0 0 1 15 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5v-15A1.5 1.5 0 0 1 10.5 3h3zm9 8.25A1.5 1.5 0 0 1 24 12.75v6.75a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5v-6.75a1.5 1.5 0 0 1 1.5-1.5h3z"/></svg>
-        </a>
-        <a href="mailto:arghadeepghosh17@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><path d="M3 6.5l9 6.2 9-6.2"/></svg>
-        </a>
-      </div>
-    </div>
+<!-- ============ BENTO HERO ============ -->
+<section class="bento-wrap" id="home">
+  <div class="bento">
 
-    <div class="hero-visual reveal">
-      <div class="portrait">
-        <!-- PLACEHOLDER: drop your photo at assets/images/portrait.jpg -->
-        <img src="assets/images/portrait.jpg" alt="Portrait of Arghadeep Ghosh"
-             onerror="this.closest('.portrait').classList.add('is-empty');this.remove();" />
-        <div class="portrait-fallback">
-          <span class="pf-initials">AG</span>
-          <span class="pf-hint">assets/images/portrait.jpg</span>
+    <!-- name / intro -->
+    <article class="bx bx-hero">
+      <div class="bx-meta">
+        <span class="clock" id="clock">--:--</span>
+        <span class="loc">Kharagpur, India</span>
+      </div>
+      <h1 class="bx-name">Arghadeep Ghosh</h1>
+      <p class="bx-tag">B.Tech in <strong>Chemical Engineering</strong> and M.Tech in <strong>Finance</strong> at IIT Kharagpur, specializing in <strong>backend systems</strong> and <strong>AI</strong>.</p>
+      <a class="pill-link" href="about/">about <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+      <canvas class="globe-canvas" id="globe" aria-hidden="true"></canvas>
+    </article>
+
+    <!-- experience -->
+    <article class="bx bx-exp">
+      <a class="bx-cover" href="experience/" aria-label="Experience"></a>
+      <div class="dd-cluster dd-exp-h" aria-hidden="true">
+        <span class="dd dd-ring"></span><span class="dd dd-sm"></span><span class="dd dd-sm2"></span>
+      </div>
+      <span class="bx-kicker">Experience</span>
+      <h2 class="bx-h">Full Stack Intern</h2>
+      <p class="bx-sub"><b>Webyalaya</b> · Dec 2025 — Feb 2026</p>
+      <ul class="bx-points">
+        <li>Async pipeline on <b>AWS ECS</b> — API <b>1.2s → 700ms</b></li>
+        <li><b>Prometheus + Grafana</b> observability on EC2</li>
+        <li>Idempotent <b>Razorpay</b> payments integration</li>
+        <li>Calendar sync via <b>Clerk OAuth</b> — <b>60%</b> fewer calls</li>
+      </ul>
+      <div class="bx-foot">
+        <span class="mini-chip">NestJS</span><span class="mini-chip">Redis</span><span class="mini-chip">BullMQ</span><span class="mini-chip">AWS ECS</span>
+      </div>
+    </article>
+
+    <!-- portrait -->
+    <article class="bx bx-portrait">
+      <a class="bx-cover" href="about/" aria-label="About"></a>
+      <img src="assets/images/portrait.jpg" alt="Portrait of Arghadeep Ghosh"
+           onerror="this.closest('.bx-portrait').classList.add('is-empty');this.remove();" />
+      <div class="portrait-ph">
+        <span class="pf-initials">AG</span>
+        <span class="pf-hint">assets/images/portrait.jpg</span>
+      </div>
+    </article>
+
+    <!-- open source / github -->
+    <article class="bx bx-os">
+      <a class="bx-cover" href="https://github.com/Arghadeep78/mini-redis-server" target="_blank" rel="noopener" aria-label="mini-redis-server on GitHub"></a>
+      <span class="bx-kicker">Open Source</span>
+      <h2 class="bx-h">mini-redis-server</h2>
+      <p class="bx-sub"><b>C++17</b> · built from scratch</p>
+      <svg class="bx-gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+      <p class="bx-line"><b>1,000+</b> concurrent connections</p>
+      <div class="dd-cluster dd-os" aria-hidden="true">
+        <span class="dd dd-ring"></span><span class="dd dd-sm"></span>
+      </div>
+    </article>
+
+    <!-- education -->
+    <article class="bx bx-edu">
+      <a class="bx-cover" href="about/" aria-label="About and education"></a>
+      <span class="bx-kicker">Education</span>
+      <div class="dd-cluster dd-edu" aria-hidden="true">
+        <span class="dd dd-ring"></span><span class="dd dd-sm"></span><span class="dd dd-sm2"></span>
+      </div>
+      <ul class="edu-rows">
+        <li>
+          <div class="er-top"><strong>IIT Kharagpur</strong><span class="er-score">8.87<i>/10</i></span></div>
+          <p>B.Tech Chemical + M.Tech Finance (5Y)<span class="er-year">Expected 2028</span></p>
+        </li>
+        <li>
+          <div class="er-top"><strong>Narayana School, New Town</strong><span class="er-score">91.2<i>%</i></span></div>
+          <p>Class XII, CBSE<span class="er-year">2023</span></p>
+        </li>
+        <li>
+          <div class="er-top"><strong>Calcutta Boys' School</strong><span class="er-score">97.8<i>%</i></span></div>
+          <p>Class X, ICSE<span class="er-year">2021</span></p>
+        </li>
+      </ul>
+    </article>
+
+    <!-- projects -->
+    <article class="bx bx-proj">
+      <a class="bx-cover" href="projects/" aria-label="Projects"></a>
+      <h2 class="bx-big">PROJECTS</h2>
+      <p class="bx-sub">Tech Stack &amp; Labs</p>
+      <a class="ghost-btn" href="projects/">View archive</a>
+      <div class="proj-doodle" aria-hidden="true">
+        <span class="dd dd-1"></span><span class="dd dd-2"></span><span class="dd dd-3"></span>
+      </div>
+    </article>
+
+    <!-- resume -->
+    <article class="bx bx-resume">
+      <div class="res-text">
+        <span class="bx-kicker">Document</span>
+        <h2 class="bx-h">Résumé</h2>
+        <p class="bx-sub">PDF · opens in new tab</p>
+      </div>
+      <div class="doc" aria-hidden="true">
+        <span class="doc-line w60"></span><span class="doc-line"></span><span class="doc-line"></span>
+        <span class="doc-line w80"></span><span class="doc-dot"></span>
+      </div>
+      <a class="bx-cover" href="Resume.pdf" target="_blank" rel="noopener" aria-label="Open résumé (PDF)"></a>
+    </article>
+
+    <!-- achievement / quote -->
+    <article class="bx bx-quote">
+      <a class="bx-cover" href="awards/" aria-label="Awards"></a>
+      <span class="bx-kicker">Achievements</span>
+      <p class="q">National Finalist at <mark>Smart India Hackathon 2025</mark> — top 5 nationally.</p>
+      <ul class="bx-points">
+        <li><b>Codeforces Expert</b> (1725) · <b>CodeChef 4★</b> (1835)</li>
+        <li><b>475+</b> problems solved on LeetCode</li>
+        <li>JEE 2023 — AIR <b>6,549</b> Mains · <b>8,515</b> Advanced</li>
+        <li>KVPY AIR <b>399</b> · <b>NTSE</b> scholar</li>
+      </ul>
+      <div class="q-by">
+        <strong>5 national-level results</strong>
+        <span>See the full breakdown →</span>
+      </div>
+    </article>
+
+    <!-- connect -->
+    <article class="bx bx-connect">
+      <div class="c-left">
+        <div class="c-icons">
+          <a href="https://www.linkedin.com/in/arghadeep-ghosh-kgp/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 21.5h5.16V9.2H2.4v12.3zM9.9 9.2h4.95v1.68h.07c.69-1.24 2.37-2.55 4.88-2.55 5.22 0 6.18 3.3 6.18 7.6v7.57h-5.15v-6.71c0-1.6-.03-3.66-2.3-3.66-2.3 0-2.65 1.74-2.65 3.54v6.83H9.9V9.2z"/></svg></a>
+          <a href="https://github.com/Arghadeep78" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          <a href="https://codeforces.com/profile/magnom" target="_blank" rel="noopener" aria-label="Codeforces"><svg viewBox="0 0 24 24"><path d="M4.5 7.5A1.5 1.5 0 0 1 6 9v10.5A1.5 1.5 0 0 1 4.5 21h-3A1.5 1.5 0 0 1 0 19.5V9a1.5 1.5 0 0 1 1.5-1.5h3zm9-4.5A1.5 1.5 0 0 1 15 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.5v-15A1.5 1.5 0 0 1 10.5 3h3zm9 8.25A1.5 1.5 0 0 1 24 12.75v6.75a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5v-6.75a1.5 1.5 0 0 1 1.5-1.5h3z"/></svg></a>
         </div>
-        <div class="portrait-ring" aria-hidden="true"></div>
-      </div>
-      <div class="badge badge-a"><strong>1725</strong><span>Codeforces Expert</span></div>
-      <div class="badge badge-b"><strong>8.87</strong><span>CGPA / 10</span></div>
-    </div>
-  </div>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>C++</span><i>◆</i><span>TypeScript</span><i>◆</i><span>Python</span><i>◆</i><span>Node.js</span><i>◆</i><span>NestJS</span><i>◆</i><span>React</span><i>◆</i><span>FastAPI</span><i>◆</i><span>Redis</span><i>◆</i><span>LangGraph</span><i>◆</i><span>PostgreSQL</span><i>◆</i><span>AWS</span><i>◆</i><span>Docker</span><i>◆</i>
-      <span>C++</span><i>◆</i><span>TypeScript</span><i>◆</i><span>Python</span><i>◆</i><span>Node.js</span><i>◆</i><span>NestJS</span><i>◆</i><span>React</span><i>◆</i><span>FastAPI</span><i>◆</i><span>Redis</span><i>◆</i><span>LangGraph</span><i>◆</i><span>PostgreSQL</span><i>◆</i><span>AWS</span><i>◆</i><span>Docker</span><i>◆</i>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">01</span>
-      <h2 class="sec-title">About</h2>
-      <span class="sec-rule"></span>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-copy reveal">
-        <p class="lead">
-          I'm a dual-degree student at <strong>IIT Kharagpur</strong> who likes problems where correctness
-          and throughput pull against each other — concurrency, caching, consensus, and the messy
-          middle where AI systems meet real infrastructure.
-        </p>
-        <p>
-          Most of what I build is backend: a Redis-compatible server written from scratch in C++17,
-          a CRDT-backed collaborative workspace that survives eight people editing at once, and an
-          AI interview platform that keeps its latency budget by falling back across three LLM tiers.
-          I care about the numbers — <em>1.2s to 700ms</em>, <em>90% fewer writes</em>, <em>1,000+ concurrent connections</em>.
-        </p>
-        <p>
-          Away from the editor I compete: <strong>Expert on Codeforces</strong> (1725), 4-star on CodeChef,
-          and a national finalist at Smart India Hackathon 2025.
-        </p>
-      </div>
-
-      <aside class="about-side reveal">
-        <div class="card info-card">
-          <h3>Education</h3>
-          <ul class="edu-list">
-            <li>
-              <div class="edu-top"><strong>IIT Kharagpur</strong><span class="tag">2028</span></div>
-              <p>M.Tech Dual Degree, 5Y — CGPA 8.87/10</p>
-            </li>
-            <li>
-              <div class="edu-top"><strong>Narayana School, New Town</strong><span class="tag">2023</span></div>
-              <p>Class XII, CBSE — 91.2%</p>
-            </li>
-            <li>
-              <div class="edu-top"><strong>Calcutta Boys' School</strong><span class="tag">2021</span></div>
-              <p>Class X, ICSE — 97.8%</p>
-            </li>
-          </ul>
+        <div class="c-direct">
+          <a href="mailto:arghadeepghosh17@gmail.com">arghadeepghosh17@gmail.com</a>
+          <a href="tel:+918100304551">+91 81003 04551</a>
         </div>
-        <div class="card info-card">
-          <h3>Currently</h3>
-          <ul class="dot-list">
-            <li>Building distributed + AI-agent systems</li>
-            <li>Competitive programming (CF / CodeChef)</li>
-            <li>Open to SDE internships, Summer 2027</li>
-          </ul>
-        </div>
-      </aside>
-    </div>
+      </div>
+      <a class="c-cta" href="contact/">Connect <span class="c-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span></a>
+    </article>
+
   </div>
 </section>
 
-<!-- ============ EXPERIENCE ============ -->
-<section class="section alt" id="experience">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">02</span>
-      <h2 class="sec-title">Experience</h2>
-      <span class="sec-rule"></span>
-    </div>
-
-    <div class="timeline">
-      <article class="tl-item reveal">
-        <div class="tl-marker"><span></span></div>
-        <div class="tl-body card">
-          <div class="tl-head">
-            <div>
-              <h3>Full Stack Development Intern</h3>
-              <p class="org">Webyalaya</p>
-            </div>
-            <span class="period">Dec 2025 — Feb 2026</span>
-          </div>
-          <ul class="bullets">
-            <li>Built an async pipeline on <b>AWS ECS</b> (NestJS, Prisma, Redis, BullMQ), cutting API response from <b>1.2s to 700ms</b>.</li>
-            <li>Crafted an EC2 observability stack using <b>Prometheus, Grafana, and Sentry</b> for real-time monitoring and support.</li>
-            <li>Engineered a fault-tolerant idempotent <b>Razorpay</b> integration with webhook fallbacks and atomic DB operations.</li>
-            <li>Built Google Calendar sync via <b>Clerk OAuth</b> and throttled Web Speech API transcription, cutting network calls <b>60%</b>.</li>
-          </ul>
-          <div class="chips">
-            <span>NestJS</span><span>Prisma</span><span>Redis</span><span>BullMQ</span><span>AWS ECS</span><span>Prometheus</span><span>Grafana</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="tl-item reveal">
-        <div class="tl-marker"><span></span></div>
-        <div class="tl-body card">
-          <div class="tl-head">
-            <div>
-              <h3>National Finalist</h3>
-              <p class="org">Smart India Hackathon (SIH) 2025</p>
-            </div>
-            <span class="period">Dec 2025</span>
-          </div>
-          <ul class="bullets">
-            <li>Led a 6-member team developing a crop-residue logistics platform; qualified as <b>1 of 2 campus teams</b>, national top 5.</li>
-            <li>Built a weather-aware routing engine with <b>K-Means, 2-opt TSP</b>, and Google Maps API for dynamic order insertion.</li>
-            <li>Built a multithreaded IoT telemetry simulator streaming fleet metrics at <b>1,000+ events/sec</b> via Redis Pub/Sub.</li>
-            <li>Designed an OTP-secured delivery workflow using Redis-backed codes (10-min TTL) with JWT validation.</li>
-          </ul>
-          <div class="chips">
-            <span>K-Means</span><span>2-opt TSP</span><span>Redis Pub/Sub</span><span>Google Maps API</span><span>JWT</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">03</span>
-      <h2 class="sec-title">Projects</h2>
-      <span class="sec-rule"></span>
-    </div>
-
-    <div class="proj-grid" id="projGrid"></div>
-
-    <div class="more-repos reveal">
-      <a class="btn btn-ghost" href="https://github.com/Arghadeep78?tab=repositories" target="_blank" rel="noopener">
-        See all repositories <svg viewBox="0 0 24 24" class="arr"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SKILLS ============ -->
-<section class="section alt" id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">04</span>
-      <h2 class="sec-title">Skills</h2>
-      <span class="sec-rule"></span>
-    </div>
-    <div class="skills-grid" id="skillsGrid"></div>
-  </div>
-</section>
-
-<!-- ============ AWARDS ============ -->
-<section class="section" id="awards">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-num">05</span>
-      <h2 class="sec-title">Awards &amp; Achievements</h2>
-      <span class="sec-rule"></span>
-    </div>
-
-    <div class="stats reveal">
-      <div class="stat"><strong>1725 / 1835</strong><span>Codeforces Expert · CodeChef 4★</span></div>
-      <div class="stat"><strong>475+</strong><span>LeetCode problems solved</span></div>
-      <div class="stat"><strong>6,549 / 8,515</strong><span>JEE 2023 AIR — Mains / Advanced</span></div>
-      <div class="stat"><strong>NTSE · KVPY</strong><span>National scholar — KVPY AIR 399</span></div>
-    </div>
-
-    <div class="award-grid">
-      <div class="card award reveal">
-        <div class="aw-ico">🏆</div>
-        <h3>Competitive Programming</h3>
-        <p>Expert on <b>Codeforces</b> (rating 1725, handle <code>magnom</code>) and 4-Star on <b>CodeChef</b> (rating 1835). <b>475+ problems solved</b> on LeetCode.</p>
-      </div>
-      <div class="card award reveal">
-        <div class="aw-ico">🎯</div>
-        <h3>JEE 2023</h3>
-        <p>AIR <b>6,549</b> in Mains — top 0.5% of 1M+ candidates — and AIR <b>8,515</b> in Advanced.</p>
-      </div>
-      <div class="card award reveal">
-        <div class="aw-ico">📐</div>
-        <h3>WBJEE 2023</h3>
-        <p>Secured AIR <b>159</b> out of approximately 124,000 candidates.</p>
-      </div>
-      <div class="card award reveal">
-        <div class="aw-ico">🎓</div>
-        <h3>Scholarships</h3>
-        <p>AIR <b>399</b> in KVPY SA 2022; awarded the <b>NTSE 2021</b> scholarship by NCERT.</p>
-      </div>
-      <div class="card award reveal">
-        <div class="aw-ico">🚀</div>
-        <h3>Smart India Hackathon 2025</h3>
-        <p><b>National Finalist</b> — national top 5, one of only 2 qualifying campus teams.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="section contact" id="contact">
-  <div class="wrap">
-    <div class="contact-inner reveal">
-      <span class="sec-num">06</span>
-      <h2 class="contact-title">Let's build<br /><span class="accent">something good.</span></h2>
-      <p class="contact-sub">
-        I'm open to internships, collaborations, or just a good conversation about
-        distributed systems. My inbox is genuinely open.
-      </p>
-      <a class="btn btn-primary btn-lg" href="mailto:arghadeepghosh17@gmail.com">
-        arghadeepghosh17@gmail.com
-        <svg viewBox="0 0 24 24" class="arr"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-      </a>
-      <div class="contact-links">
-        <a href="https://github.com/Arghadeep78" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/arghadeep-ghosh-kgp/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://leetcode.com/u/magnom78/" target="_blank" rel="noopener">LeetCode ↗</a>
-        <a href="https://codeforces.com/profile/magnom" target="_blank" rel="noopener">Codeforces ↗</a>
-        <a href="tel:+918100304551">+91 8100304551</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 </main>
 

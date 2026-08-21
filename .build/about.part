@@ -1,0 +1,62 @@
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="sec-doodle dd-cluster dd-about" aria-hidden="true">
+    <span class="dd dd-ring"></span><span class="dd dd-sm"></span>
+  </div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About</h2>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="lead">
+          I'm a dual-degree student at <strong>IIT Kharagpur</strong> who likes problems where correctness
+          and throughput pull against each other — concurrency, caching, consensus, and the messy
+          middle where AI systems meet real infrastructure.
+        </p>
+        <p>
+          Most of what I build is backend: a Redis-compatible server written from scratch in C++17,
+          a CRDT-backed collaborative workspace that survives eight people editing at once, and an
+          AI interview platform that keeps its latency budget by falling back across three LLM tiers.
+          I care about the numbers — <em>1.2s to 700ms</em>, <em>90% fewer writes</em>, <em>1,000+ concurrent connections</em>.
+        </p>
+        <p>
+          Away from the editor I compete: <strong>Expert on Codeforces</strong> (1725), 4-star on CodeChef,
+          and a national finalist at Smart India Hackathon 2025.
+        </p>
+      </div>
+
+      <aside class="about-side reveal">
+        <div class="card info-card">
+          <h3>Education</h3>
+          <ul class="edu-list">
+            <li>
+              <div class="edu-top"><strong>IIT Kharagpur</strong><span class="tag">2028</span></div>
+              <p>B.Tech Chemical Engineering + M.Tech Finance, 5Y — CGPA 8.87/10</p>
+            </li>
+            <li>
+              <div class="edu-top"><strong>Narayana School, New Town</strong><span class="tag">2023</span></div>
+              <p>Class XII, CBSE — 91.2%</p>
+            </li>
+            <li>
+              <div class="edu-top"><strong>Calcutta Boys' School</strong><span class="tag">2021</span></div>
+              <p>Class X, ICSE — 97.8%</p>
+            </li>
+          </ul>
+        </div>
+        <div class="card info-card">
+          <h3>Currently</h3>
+          <ul class="dot-list">
+            <li>Building distributed + AI-agent systems</li>
+            <li>Competitive programming (CF / CodeChef)</li>
+            <li>Open to SDE internships, Summer 2027</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+

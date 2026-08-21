@@ -58,3 +58,33 @@ Pages on the root of the default branch.
 
 - Dark mode follows the OS setting and remembers a manual override in `localStorage`.
 - Respects `prefers-reduced-motion` and includes a print stylesheet.
+
+## Multi-page structure
+
+`/` is the bento grid only. Each card links to its own page:
+
+```
+/            index.html            bento grid (the landing page)
+/about/      about/index.html
+/experience/ experience/index.html
+/projects/   projects/index.html
+/skills/     skills/index.html
+/awards/     awards/index.html
+/contact/    contact/index.html
+```
+
+### Editing pages
+
+Pages are **generated** — don't edit `about/index.html` and friends directly,
+since regenerating overwrites them. Edit the parts, then rebuild:
+
+```bash
+python3 .build/gen.py
+```
+
+- `.build/*.part` — the section bodies, plus the shared `head`, `nav`, `footer`
+- `.build/gen.py` — page list, titles, meta descriptions, and assembly
+
+Editing `.build/bento.part` changes the landing grid; `.build/about.part`
+changes the About page, and so on. Projects and skills still come from the
+data arrays in `assets/main.js`.

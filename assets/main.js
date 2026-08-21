@@ -127,11 +127,8 @@ function renderProjects() {
     return `
       <article class="card proj reveal">
         <div class="proj-thumb">
-          <img src="${esc(p.image)}" alt="${esc(p.title)} preview" loading="lazy"
-               onerror="this.parentNode.classList.add('is-empty');this.remove();" />
           <div class="thumb-fallback">
             <span class="tf-ico">${p.icon}</span>
-            <span class="tf-hint">${esc(p.image)}</span>
           </div>
         </div>
         <div class="proj-body">
@@ -150,11 +147,7 @@ function renderProjects() {
       </article>`;
   }).join("");
 
-  // Hide the placeholder block for thumbs that loaded a real image.
-  grid.querySelectorAll(".proj-thumb").forEach((t) => {
-    const img = t.querySelector("img");
-    if (img) img.addEventListener("load", () => t.classList.remove("is-empty"));
-  });
+
 }
 
 function renderSkills() {
@@ -185,16 +178,25 @@ function initReveal() {
   els.forEach((el) => io.observe(el));
 }
 
-/* ---------- nav: shadow on scroll + active link ---------- */
+/* ---------- nav: shadow on scroll ---------- */
 function initNav() {
   const nav = document.getElementById("nav");
-  const links = [...document.querySelectorAll(".nav-links a")];
+  if (!nav) return;
+
+  // Active page is marked server-side at build time, so this only handles
+  // the scrolled state. Anchor links (if any) still get scroll-spy below.
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
   const sections = links
-    .map((a) => document.querySelector(a.getAttribute("href")))
+    .map((a) => {
+      const h = a.getAttribute("href");
+      // Guard: only "#id" forms are valid selectors here.
+      return h && h.length > 1 ? document.getElementById(h.slice(1)) : null;
+    })
     .filter(Boolean);
 
   const onScroll = () => {
     nav.classList.toggle("scrolled", window.scrollY > 20);
+    if (!sections.length) return;
     const y = window.scrollY + 140;
     let current = sections[0];
     for (const s of sections) if (s.offsetTop <= y) current = s;
@@ -217,19 +219,34 @@ function initMenu() {
   const menu = document.getElementById("mobileMenu");
   if (!btn || !menu) return;
 
-  const close = () => {
+  const close = ({ refocus = false } = {}) => {
+    if (menu.hidden) return;
     menu.hidden = true;
     btn.classList.remove("open");
     btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Open menu");
+    document.body.style.removeProperty("overflow");
+    if (refocus) btn.focus();
   };
   btn.addEventListener("click", () => {
     const open = menu.hidden;
     menu.hidden = !open;
     btn.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    // Stop the page scrolling behind the overlay while it is open.
+    if (open) {
+      document.body.style.overflow = "hidden";
+      menu.querySelector("a")?.focus();
+    } else {
+      document.body.style.removeProperty("overflow");
+    }
   });
-  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => close()));
+  // Escape returns focus to the trigger, so keyboard users aren't stranded.
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close({ refocus: true }); });
+  // A resize past the desktop breakpoint would otherwise leave scroll locked.
+  window.addEventListener("resize", () => { if (window.innerWidth > 1000) close(); }, { passive: true });
   document.addEventListener("click", (e) => {
     if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) close();
   });
@@ -252,14 +269,116 @@ function initTheme() {
   });
 }
 
+/* ---------- local clock (hero card) ---------- */
+function initClock() {
+  const el = document.getElementById("clock");
+  if (!el) return;
+  const tick = () => {
+    // Always show Kharagpur time, whatever timezone the visitor is in.
+    el.textContent = new Date().toLocaleTimeString("en-US", {
+      hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata"
+    }).toLowerCase();
+  };
+  tick();
+  setInterval(tick, 10000);
+}
+
+/* ---------- dotted globe (hero card) ----------
+   Points are distributed on a sphere with a Fibonacci lattice, projected to
+   2D each frame. Dots on the far side are dropped, and brightness falls off
+   toward the limb so the sphere reads as lit from the upper left.            */
+function initGlobe() {
+  const canvas = document.getElementById("globe");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Dots inherit the hero's foreground token so they track the active theme.
+  const dotColor = () =>
+    getComputedStyle(canvas).getPropertyValue("--on-feature").trim() || "#fff";
+  let ink = dotColor();
+  const N = 1600;                 // lattice points
+  const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+
+  // Precompute the unit-sphere lattice once.
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const th = GOLDEN * i;
+    pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+  }
+
+  let size = 0, dpr = 1;
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // clientWidth can read 0 before layout settles; fall back to the CSS size.
+    size = canvas.clientWidth || canvas.offsetWidth || 440;
+    canvas.width = canvas.height = Math.round(size * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener("resize", () => { resize(); draw(); }, { passive: true });
+
+  // Tilt the axis slightly so the rotation reads as a globe, not a disc.
+  const TILT = -0.42;
+  const cosT = Math.cos(TILT), sinT = Math.sin(TILT);
+
+  let phi = 0;
+  const draw = () => {
+    const R = size * 0.38;
+    const cx = size * 0.5, cy = size * 0.5;
+    ctx.clearRect(0, 0, size, size);
+
+    const cosP = Math.cos(phi), sinP = Math.sin(phi);
+    for (let i = 0; i < N; i++) {
+      const [x0, y0, z0] = pts[i];
+      // Spin about Y, then tilt about X.
+      const x1 = x0 * cosP + z0 * sinP;
+      const z1 = -x0 * sinP + z0 * cosP;
+      const y2 = y0 * cosT - z1 * sinT;
+      const z2 = y0 * sinT + z1 * cosT;
+      if (z2 < 0) continue;                    // hidden hemisphere
+
+      // Fade toward the limb, brightest near the centre-left light.
+      const light = Math.max(0, z2 * 0.85 + (-x1) * 0.15);
+      const a = 0.12 + light * 0.68;
+      const rad = 0.7 + z2 * 0.9;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = ink;
+      ctx.beginPath();
+      ctx.arc(cx + x1 * R, cy + y2 * R, rad, 0, 6.283185);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  draw();
+  // The theme toggle flips an attribute on <html>; repaint with the new ink.
+  new MutationObserver(() => { ink = dotColor(); draw(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (reduced) return;             // static globe when motion is reduced
+
+  let raf = 0;
+  const loop = () => { phi += 0.0016; draw(); raf = requestAnimationFrame(loop); };
+  loop();
+
+  // Stop burning frames when the tab is hidden.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!raf) loop();
+  });
+}
+
 /* ---------- init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
-  renderProjects();
-  renderSkills();
-  initReveal();
-  initNav();
-  initMenu();
+  // Each step is independent; one failure shouldn't take down the others.
+  const steps = [initTheme, renderProjects, renderSkills, initReveal, initNav, initMenu, initClock, initGlobe];
+  for (const step of steps) {
+    try { step(); } catch (err) { console.error(step.name + " failed:", err); }
+  }
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 });

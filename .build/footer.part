@@ -1,0 +1,6 @@
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year"></span> Arghadeep Ghosh</p>
+    <p class="footer-meta">Built from scratch — Kharagpur, India</p>
+  </div>
+</footer>

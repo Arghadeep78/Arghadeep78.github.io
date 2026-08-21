@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#EEE9DF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12181F" media="(prefers-color-scheme: dark)" />
+<title>Arghadeep Ghosh — Software Developer</title>
+<meta name="description" content="Arghadeep Ghosh — Software developer and AI/ML enthusiast at IIT Kharagpur, building backend systems, distributed infrastructure, and AI agents." />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://arghadeep.dev/" />
+<meta property="og:title" content="Arghadeep Ghosh — Software Developer" />
+<meta property="og:description" content="Backend systems, distributed infrastructure, and AI agents. M.Tech Dual Degree at IIT Kharagpur." />
+<meta property="og:image" content="assets/images/og-image.png" />
+<meta property="og:site_name" content="Arghadeep Ghosh" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Arghadeep Ghosh — Software Developer" />
+<meta name="twitter:description" content="Backend systems, distributed infrastructure, and AI agents." />
+<meta name="twitter:image" content="assets/images/og-image.png" />
+
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
