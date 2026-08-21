@@ -1,44 +1,45 @@
 /* ============================================================
    Arghadeep Ghosh — portfolio
-   Palette: warm cream ground, deep slate ink, terracotta accent
+   Palette: cool ice-blue ground, near-black ink, sky-blue accent
    ============================================================ */
 
 :root{
-  --cream:#EEE9DF;
-  --cream-2:#E8DFD6;
-  --sand:#C9C1B1;
-  --ink:#1B2632;
-  --ink-2:#2C3E50;
-  --accent:#A35139;
-  --accent-2:#C16A70;
-  --accent-3:#D88D83;
-  --warm:#FF7E5F;
-  --warm-2:#FEB47B;
+  --cream:#E9EFF6;
+  --cream-2:#DEE7F1;
+  --sand:#B9C7D9;
+  --ink:#0B1220;
+  --ink-2:#16233A;
+  --accent:#0EA5E9;
+  --accent-2:#38BDF8;
+  --accent-3:#7DD3FC;
+  --warm:#2563EB;
+  --warm-2:#60A5FA;
 
   --bg:var(--cream);
-  --bg-alt:#E9E3D8;
+  --bg-alt:#E2EAF3;
   --surface:rgba(255,255,255,.62);
-  --surface-solid:#F6F3EC;
-  --border:rgba(27,38,50,.12);
-  --border-strong:rgba(27,38,50,.2);
+  --surface-solid:#F3F6FB;
+  --border:rgba(11,18,32,.12);
+  --border-strong:rgba(11,18,32,.2);
   --text:var(--ink);
-  --text-muted:rgba(27,38,50,.66);
-  --text-faint:rgba(27,38,50,.45);
-  --shadow:0 1px 2px rgba(27,38,50,.04),0 8px 24px rgba(27,38,50,.06);
-  --shadow-lg:0 2px 4px rgba(27,38,50,.04),0 24px 60px rgba(27,38,50,.1);
+  --text-muted:rgba(11,18,32,.66);
+  --text-faint:rgba(11,18,32,.45);
+  --shadow:0 1px 2px rgba(11,18,32,.04),0 8px 24px rgba(11,18,32,.06);
+  --shadow-lg:0 2px 4px rgba(11,18,32,.04),0 24px 60px rgba(11,18,32,.1);
 
   --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 
   /* Feature-card gradients (overridden per theme). */
-  --hero-from:#FF8A5F;
-  --hero-mid:#F2704A;
-  --hero-to:#E0603F;
-  --connect-from:var(--accent-3);
-  --connect-to:var(--accent-2);
-  --on-feature:#fff;
+  --hero-from:#BAE6FD;
+  --hero-mid:#93D9FD;
+  --hero-to:#5FC3FA;
+  /* Hero and connect cards share this gradient and both need dark ink —
+     the light sky-blue is too pale for white text to sit on comfortably. */
+  --on-feature:var(--ink);
+  --on-hero:var(--ink);
   --pill-bg:rgba(255,255,255,.94);
-  --pill-fg:#C2410C;
+  --pill-fg:#0369A1;
 
   --wrap:1180px;
   --r-sm:10px; --r:16px; --r-lg:24px; --r-xl:32px;
@@ -46,29 +47,29 @@
 }
 
 html[data-theme="dark"]{
-  --bg:#12181F;
-  --bg-alt:#161D26;
+  --bg:#05080F;
+  --bg-alt:#080C15;
   --surface:rgba(255,255,255,.045);
-  --surface-solid:#1A222C;
-  --border:rgba(238,233,223,.12);
-  --border-strong:rgba(238,233,223,.22);
-  --text:#EEE9DF;
-  --text-muted:rgba(238,233,223,.66);
-  --text-faint:rgba(238,233,223,.42);
-  --accent:#D88D83;
-  --accent-2:#C16A70;
-  --accent-3:#B4585F;
-  --sand:#3A4552;
-  /* Feature-card gradients: deep, desaturated ramps that sit on the dark ground
-     instead of glowing like a light-mode panel punched through the page. */
-  --hero-from:#B84E2C;
-  --hero-mid:#A8432A;
-  --hero-to:#8A3722;
-  --connect-from:#8E4550;
-  --connect-to:#6E3746;
-  --on-feature:#FDF3EC;
+  --surface-solid:#0D1420;
+  --border:rgba(226,234,243,.12);
+  --border-strong:rgba(226,234,243,.22);
+  --text:#E9EFF6;
+  --text-muted:rgba(233,239,246,.66);
+  --text-faint:rgba(233,239,246,.42);
+  --accent:#38BDF8;
+  --accent-2:#0EA5E9;
+  --accent-3:#0284C7;
+  --sand:#1C2A3E;
+  /* Feature-card gradient: deep, desaturated ramp that sits on the dark ground
+     instead of glowing like a light-mode panel punched through the page.
+     Hero and connect cards share it. */
+  --hero-from:#1D4E89;
+  --hero-mid:#163B6B;
+  --hero-to:#0F2A4D;
+  --on-feature:#F0F6FC;
+  --on-hero:#F0F6FC;
   --pill-bg:rgba(255,255,255,.92);
-  --pill-fg:#8A3722;
+  --pill-fg:#0F2A4D;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
   --shadow-lg:0 2px 4px rgba(0,0,0,.3),0 24px 60px rgba(0,0,0,.42);
 }
@@ -122,10 +123,11 @@ html[data-theme="dark"] .orb{opacity:.22}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.02em}
 .brand-mark{
   width:34px;height:34px;border-radius:10px;flex:none;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  background:linear-gradient(135deg,var(--accent-2),var(--accent-3));
   color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.02em;
-  box-shadow:0 4px 14px rgba(163,81,57,.32);
+  box-shadow:0 4px 14px rgba(14,165,233,.32);
 }
+.brand-mark-svg{width:18px;height:18px}
 .brand-name{font-size:15px}
 .nav-links{display:flex;gap:4px}
 .nav-links a{
@@ -155,9 +157,8 @@ html[data-theme="dark"] .ico-moon{display:block}
 }
 .btn .arr{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 .btn:hover .arr{transform:translateX(4px)}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(163,81,57,.28)}
-.btn-primary:hover{background:var(--ink);transform:translateY(-2px);box-shadow:0 10px 26px rgba(27,38,50,.26)}
-html[data-theme="dark"] .btn-primary{color:#12181F}
+.btn-primary{background:#BAE6FD;color:var(--ink);box-shadow:0 6px 18px rgba(14,165,233,.28)}
+.btn-primary:hover{background:var(--ink);color:#fff;transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,18,32,.26)}
 html[data-theme="dark"] .btn-primary:hover{background:var(--cream);color:var(--ink)}
 .btn-ghost{border-color:var(--border-strong);color:var(--text);background:var(--surface)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
@@ -233,7 +234,7 @@ html[data-theme="dark"] .btn-primary:hover{background:var(--cream);color:var(--i
   position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;
   background:linear-gradient(150deg,var(--cream-2),var(--sand));
 }
-html[data-theme="dark"] .portrait-fallback{background:linear-gradient(150deg,#1E2732,#2C3E50)}
+html[data-theme="dark"] .portrait-fallback{background:linear-gradient(150deg,#0E1826,#16233A)}
 .portrait.is-empty .portrait-fallback{display:flex}
 .pf-initials{font-size:58px;font-weight:800;letter-spacing:-.04em;color:var(--accent)}
 .pf-hint{font-family:var(--mono);font-size:10.5px;color:var(--text-faint);padding:5px 11px;border:1px dashed var(--border-strong);border-radius:100px}
@@ -249,6 +250,7 @@ html[data-theme="dark"] .portrait-fallback{background:linear-gradient(150deg,#1E
 .badge-a{bottom:34px;left:-52px}
 .badge-b{top:22px;right:-46px;animation-delay:2.5s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes term-blink{50%{opacity:0}}
 
 .marquee{
   position:relative;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
@@ -266,6 +268,12 @@ html[data-theme="dark"] .portrait-fallback{background:linear-gradient(150deg,#1E
 .sec-num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.04em}
 .sec-title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.035em;line-height:1.1}
 .sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--border-strong),transparent)}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;flex:none;
+  padding:7px 14px;border-radius:100px;border:1px solid var(--border-strong);
+  background:var(--surface);font-size:12.5px;font-weight:600;color:var(--text-muted);
+  white-space:nowrap;
+}
 
 .card{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
@@ -278,8 +286,15 @@ html[data-theme="dark"] .portrait-fallback{background:linear-gradient(150deg,#1E
 .about-copy .lead{font-size:19px;color:var(--text);line-height:1.6;font-weight:450}
 .about-copy strong{color:var(--text);font-weight:650}
 .about-copy em{font-style:normal;color:var(--accent);font-weight:600}
+.about-copy h3{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--text);margin:28px 0 10px}
 .about-side{display:flex;flex-direction:column;gap:18px}
 .info-card h3{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:19px}
+.about-quote{
+  max-width:62ch;margin:0 0 44px;padding-left:20px;
+  border-left:3px solid var(--accent);
+}
+.about-quote p{font-size:19px;line-height:1.5;color:var(--text);font-weight:450;font-style:italic}
+.about-quote cite{display:block;font-style:normal;font-size:13px;color:var(--accent);font-weight:600;margin-top:10px}
 .edu-list li{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border)}
 .edu-list li:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
 .edu-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:3px}
@@ -313,15 +328,15 @@ html[data-theme="dark"] .portrait-fallback{background:linear-gradient(150deg,#1E
 .proj{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden}
 .proj:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--border-strong)}
 .proj-thumb{
-  position:relative;aspect-ratio:16/9;overflow:hidden;
+  position:relative;aspect-ratio:21/9;overflow:hidden;
   background:linear-gradient(140deg,var(--cream-2),var(--sand));
   border-bottom:1px solid var(--border);display:grid;place-items:center;
 }
-html[data-theme="dark"] .proj-thumb{background:linear-gradient(140deg,#1E2732,#2C3E50)}
+html[data-theme="dark"] .proj-thumb{background:linear-gradient(140deg,#0E1826,#16233A)}
 .proj-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .proj:hover .proj-thumb img{transform:scale(1.045)}
 .thumb-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px;text-align:center}
-.tf-ico{font-size:48px;opacity:1}
+.tf-ico{font-size:34px;opacity:1}
 .proj-body{padding:24px;display:flex;flex-direction:column;flex:1}
 .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:9px}
 .proj-top h3{font-size:18px;font-weight:700;letter-spacing:-.025em;line-height:1.3}
@@ -387,6 +402,7 @@ html[data-theme="dark"] .proj-thumb{background:linear-gradient(140deg,#1E2732,#2
 .contact-title{font-size:clamp(2.3rem,6vw,4.1rem);font-weight:800;letter-spacing:-.045em;line-height:1.04;margin-bottom:22px}
 .contact-title .accent{background:linear-gradient(115deg,var(--accent),var(--warm));-webkit-background-clip:text;background-clip:text;color:transparent}
 .contact-sub{font-size:17px;color:var(--text-muted);margin-bottom:34px}
+.contact-inner .about-quote{text-align:left;margin-inline:auto;margin-bottom:34px}
 .contact-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:32px}
 .contact-links a{font-size:14px;font-weight:550;color:var(--text-muted);padding:8px 15px;border-radius:100px;border:1px solid var(--border);transition:all .25s var(--ease)}
 .contact-links a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
@@ -493,54 +509,101 @@ html[data-theme="dark"] .proj-thumb{background:linear-gradient(140deg,#1E2732,#2
 /* Full-card click target; sits above art, below nothing else. */
 .bx-cover{position:absolute;inset:0;z-index:3}
 
-.bx-hero{grid-area:hero;background:linear-gradient(135deg,var(--hero-from),var(--hero-mid) 52%,var(--hero-to));border-color:transparent;color:var(--on-feature);min-height:380px;justify-content:flex-start}
-.bx-meta{display:flex;flex-direction:column;gap:2px;font-size:14.5px;font-weight:500;color:color-mix(in srgb,var(--on-feature) 92%,transparent);z-index:2}
+.bx-hero{
+  grid-area:hero;
+  background:
+    radial-gradient(circle,color-mix(in srgb,var(--on-hero) 22%,transparent) 1.4px,transparent 1.4px) 0 0/18px 18px,
+    linear-gradient(135deg,var(--hero-from),var(--hero-mid) 52%,var(--hero-to));
+  border-color:transparent;color:var(--on-hero);min-height:380px;justify-content:flex-start;
+}
+.bx-meta{display:flex;flex-direction:column;gap:2px;font-size:14.5px;font-weight:500;color:color-mix(in srgb,var(--on-hero) 92%,transparent);z-index:2}
 .clock{font-variant-numeric:tabular-nums}
-.loc{color:color-mix(in srgb,var(--on-feature) 76%,transparent)}
+.loc{color:color-mix(in srgb,var(--on-hero) 76%,transparent);font-size:17px}
 .bx-name{
-  margin-top:auto;font-size:clamp(2.6rem,4.8vw,4.6rem);font-weight:800;
-  letter-spacing:-.045em;line-height:1.02;color:var(--on-feature);z-index:2;
+  font-size:clamp(2.6rem,4.8vw,4.6rem);font-weight:800;
+  letter-spacing:-.045em;line-height:1.02;color:var(--on-hero);z-index:2;
+  margin-top:10px;
 }
 .pill-link{
   display:inline-flex;align-items:center;gap:6px;vertical-align:middle;
   align-self:flex-start;width:fit-content;
-  margin-top:26px;padding:11px 22px;border-radius:100px;font-size:15px;
+  margin-top:auto;padding:11px 22px;border-radius:100px;font-size:15px;
   background:var(--pill-bg);color:var(--pill-fg);
   font-size:14px;font-weight:600;letter-spacing:-.01em;
   box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .28s var(--ease);
 }
 .pill-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pill-link:hover{transform:translateY(-2px) scale(1.03)}
-.bx-tag strong{font-weight:750;color:var(--on-feature)}
-.bx-tag{margin-top:16px;font-size:clamp(1rem,1.25vw,1.2rem);color:color-mix(in srgb,var(--on-feature) 95%,transparent);max-width:34ch;line-height:1.5;z-index:2}
-.globe-canvas{
-  position:absolute;right:-96px;bottom:-120px;
-  width:440px;height:440px;
-  pointer-events:none;z-index:1;
+.bx-tag strong{font-weight:750;color:var(--on-hero)}
+.bx-tag{font-size:clamp(1rem,1.25vw,1.2rem);color:color-mix(in srgb,var(--on-hero) 82%,transparent);max-width:34ch;line-height:1.5;z-index:2}
+.bx-tag-top{margin-top:auto}
+.bx-tag-bottom{margin-top:10px}
+.hero-quote{
+  margin-top:18px;font-size:13px;font-style:italic;line-height:1.5;
+  color:color-mix(in srgb,var(--on-hero) 68%,transparent);z-index:2;
 }
+.hero-quote span{display:block;font-style:normal;font-size:11.5px;font-weight:600;margin-top:3px;letter-spacing:.02em}
+/* Decorative mock terminal, bottom-right of the hero card. Bleeds off the
+   edge (the card clips it) and rotates a touch so it reads as ambient
+   set-dressing peeking in from off-card, not a real, interactive window. */
+.term{
+  position:absolute;right:-14px;bottom:-18px;
+  width:min(340px,72%);
+  background:#0B1220;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.04) inset;
+  transform:rotate(-3deg);
+  overflow:hidden;
+  pointer-events:none;z-index:2;
+}
+.term-bar{
+  display:flex;gap:min(7px,1.6vw);padding:11px 13px;
+  background:rgba(255,255,255,.08);
+}
+.term-bar span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.24);flex:none}
+.term-bar span:nth-child(1){background:#FF6A5B}
+.term-bar span:nth-child(2){background:#FFC02E}
+.term-bar span:nth-child(3){background:#3DD64E}
+.term-body{
+  padding:16px 14px 22px;min-height:64px;
+  font-family:var(--mono);font-size:clamp(11px,3vw,14.5px);line-height:1.6;font-weight:500;
+  color:#7CFFA0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+  text-shadow:0 0 14px rgba(124,255,160,.35);
+}
+.term-body::before{content:"$ ";color:#6BE0FF}
+.term-caret{
+  display:inline-block;width:7px;height:15px;margin-left:2px;
+  background:#7CFFA0;vertical-align:-2px;
+  box-shadow:0 0 10px rgba(124,255,160,.6);
+  animation:term-blink 1s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce){.term-caret{animation:none}}
 
 .bx-exp{grid-area:exp}
 .bx-os{grid-area:os}
 /* No border on this card: the image fills it edge to edge, and a 1px
    transparent border still leaves a seam against the rounded clip. */
 .bx-portrait{grid-area:port;padding:0;min-height:300px;background:linear-gradient(150deg,var(--cream-2),var(--sand));border:0}
-html[data-theme="dark"] .bx-portrait{background:linear-gradient(150deg,#1E2732,#2C3E50)}
+html[data-theme="dark"] .bx-portrait{background:linear-gradient(150deg,#0E1826,#16233A)}
 html[data-theme="dark"] .dd-1{opacity:.22}
 html[data-theme="dark"] .dd-2{opacity:.28}
 html[data-theme="dark"] .doc{background:var(--surface-solid)}
-.bx-portrait img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.bx-portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit}
 .portrait-ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .bx-portrait.is-empty .portrait-ph{display:flex}
 .bx-proj{grid-area:proj;justify-content:flex-start}
 .bx-edu{grid-area:edu}
 .bx-resume{grid-area:resume}
-/* Text left, doc mock right: the card is short and wide, so a side-by-side
-   split reads better than the old stacked/centred arrangement. */
-.bx-resume{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+/* Kicker pinned top-left; text and doc mock share a row below it, centred
+   against each other so their midpoints line up. */
+.bx-resume{flex-direction:column}
+.res-row{display:flex;flex:1;align-items:center;justify-content:space-between;gap:16px}
 .res-text{display:flex;flex-direction:column;min-width:0}
-.bx-resume .doc{margin-top:0;align-self:center;flex:none}
+.bx-resume .doc{margin-top:0;flex:none}
 .bx-quote{grid-area:quote}
-.bx-connect{grid-area:connect;background:linear-gradient(120deg,var(--connect-from),var(--connect-to));border-color:transparent;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+/* Same gradient as the hero card, so the two feature tiles read as one pair. */
+.bx-connect{grid-area:connect;background:linear-gradient(120deg,var(--hero-from),var(--hero-mid) 55%,var(--hero-to));border-color:transparent;flex-direction:row;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
 /* The connect tile spans two rows on desktop; a single centred row left most of
    the card empty. Stack it so the content occupies the height it is given. */
 @media (min-width:1101px){
@@ -721,7 +784,7 @@ html[data-theme="dark"] .bx-quote mark{background:color-mix(in srgb,var(--accent
   .bx{padding:21px;border-radius:22px}
   .bx-portrait{padding:0}
   .bx-hero{min-height:330px}
-  .globe-canvas{right:-90px;bottom:-110px;width:300px;height:300px}
+  .term{right:-10px;bottom:-12px}
   .bx-connect{flex-direction:column;align-items:stretch;justify-content:center;gap:16px;}
   .bx-connect .c-left{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
   .bx-connect .c-direct{gap:6px;}
@@ -809,9 +872,6 @@ html[data-theme="dark"] .bx-quote mark{background:color-mix(in srgb,var(--accent
 /* At tighter heights the cards need less internal padding to stay legible. */
 /* Gentle easing only — content is sized to fit, so no aggressive squeezing. */
 @media (min-width:1101px) and (max-height:880px){
-  /* Headings carry the meaning; the label row is the first thing to go. */
-  body.page-home .bx-os .bx-kicker,
-  body.page-home .bx-resume .bx-kicker{display:none}
   body.page-home .bx-os,
   body.page-home .bx-resume{padding:16px 18px}
   
@@ -844,9 +904,8 @@ html[data-theme="dark"] .bx-quote mark{background:color-mix(in srgb,var(--accent
   .page-home .bx-proj .bx-sub{margin-top:1px}
 }
 @media (min-width:1101px) and (max-height:740px){
-  /* Reclaim the label row; the card headings already carry the meaning. */
-  .page-home .bx-exp .bx-kicker,
-  .page-home .bx-os .bx-kicker{display:none}
+  /* Reclaim the label row; the card heading already carries the meaning. */
+  .page-home .bx-exp .bx-kicker{display:none}
   .page-home .doc{width:76px;padding:9px 8px;gap:5px}
   .page-home .bento{gap:11px}
   .page-home .bento-wrap{padding:70px 0 13px}

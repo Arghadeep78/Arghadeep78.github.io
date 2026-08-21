@@ -259,8 +259,9 @@ function initTheme() {
   let stored = null;
   try { stored = localStorage.getItem("theme"); } catch (_) { /* storage blocked */ }
 
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  root.setAttribute("data-theme", stored || (prefersDark ? "dark" : "light"));
+  // Light mode is the default regardless of OS preference; only an explicit
+  // manual toggle (persisted below) switches it to dark.
+  root.setAttribute("data-theme", stored || "light");
 
   btn?.addEventListener("click", () => {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -283,99 +284,66 @@ function initClock() {
   setInterval(tick, 10000);
 }
 
-/* ---------- dotted globe (hero card) ----------
-   Points are distributed on a sphere with a Fibonacci lattice, projected to
-   2D each frame. Dots on the far side are dropped, and brightness falls off
-   toward the limb so the sphere reads as lit from the upper left.            */
-function initGlobe() {
-  const canvas = document.getElementById("globe");
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+/* ---------- mock terminal (hero card) ----------
+   A tiny decorative "$ " prompt that types out a few dev-flavored commands,
+   pauses, deletes, and moves to the next — a stand-in for the old rotating
+   globe that fits a backend/AI portfolio better.                            */
+function initTerm() {
+  const line = document.getElementById("termLine");
+  if (!line) return;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Dots inherit the hero's foreground token so they track the active theme.
-  const dotColor = () =>
-    getComputedStyle(canvas).getPropertyValue("--on-feature").trim() || "#fff";
-  let ink = dotColor();
-  const N = 1600;                 // lattice points
-  const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+  const CMDS = [
+    "whoami",
+    "deploy --env=prod",
+    "docker ps --status=running",
+    "git commit -m \"ship it\"",
+  ];
 
-  // Precompute the unit-sphere lattice once.
-  const pts = [];
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (i / (N - 1)) * 2;
-    const r = Math.sqrt(Math.max(0, 1 - y * y));
-    const th = GOLDEN * i;
-    pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
-  }
+  if (reduced) { line.textContent = CMDS[0]; return; } // static prompt, no motion
 
-  let size = 0, dpr = 1;
-  const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    // clientWidth can read 0 before layout settles; fall back to the CSS size.
-    size = canvas.clientWidth || canvas.offsetWidth || 440;
-    canvas.width = canvas.height = Math.round(size * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  resize();
-  window.addEventListener("resize", () => { resize(); draw(); }, { passive: true });
+  const TYPE_MS = 55, DELETE_MS = 30, HOLD_MS = 1400, GAP_MS = 400;
+  let ci = 0, ti = 0, timer = 0, next = null; // next: fn to resume with after a hidden pause
 
-  // Tilt the axis slightly so the rotation reads as a globe, not a disc.
-  const TILT = -0.42;
-  const cosT = Math.cos(TILT), sinT = Math.sin(TILT);
-
-  let phi = 0;
-  const draw = () => {
-    const R = size * 0.38;
-    const cx = size * 0.5, cy = size * 0.5;
-    ctx.clearRect(0, 0, size, size);
-
-    const cosP = Math.cos(phi), sinP = Math.sin(phi);
-    for (let i = 0; i < N; i++) {
-      const [x0, y0, z0] = pts[i];
-      // Spin about Y, then tilt about X.
-      const x1 = x0 * cosP + z0 * sinP;
-      const z1 = -x0 * sinP + z0 * cosP;
-      const y2 = y0 * cosT - z1 * sinT;
-      const z2 = y0 * sinT + z1 * cosT;
-      if (z2 < 0) continue;                    // hidden hemisphere
-
-      // Fade toward the limb, brightest near the centre-left light.
-      const light = Math.max(0, z2 * 0.85 + (-x1) * 0.15);
-      const a = 0.12 + light * 0.68;
-      const rad = 0.7 + z2 * 0.9;
-      ctx.globalAlpha = a;
-      ctx.fillStyle = ink;
-      ctx.beginPath();
-      ctx.arc(cx + x1 * R, cy + y2 * R, rad, 0, 6.283185);
-      ctx.fill();
+  const step = () => {
+    const cmd = CMDS[ci];
+    if (ti <= cmd.length) {
+      line.textContent = cmd.slice(0, ti);
+      ti++;
+      next = step;
+      timer = setTimeout(step, TYPE_MS);
+    } else {
+      next = erase;
+      timer = setTimeout(erase, HOLD_MS);
     }
-    ctx.globalAlpha = 1;
+  };
+  const erase = () => {
+    const cmd = CMDS[ci];
+    if (ti > 0) {
+      ti--;
+      line.textContent = cmd.slice(0, ti);
+      next = erase;
+      timer = setTimeout(erase, DELETE_MS);
+    } else {
+      ci = (ci + 1) % CMDS.length;
+      next = step;
+      timer = setTimeout(step, GAP_MS);
+    }
   };
 
-  draw();
-  // The theme toggle flips an attribute on <html>; repaint with the new ink.
-  new MutationObserver(() => { ink = dotColor(); draw(); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  if (reduced) return;             // static globe when motion is reduced
+  step();
 
-  let raf = 0;
-  const loop = () => { phi += 0.0016; draw(); raf = requestAnimationFrame(loop); };
-  loop();
-
-  // Stop burning frames when the tab is hidden.
+  // Stop burning timers when the tab is hidden; resume the same phase after.
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
-    else if (!raf) loop();
+    if (document.hidden) { clearTimeout(timer); timer = 0; }
+    else if (!timer && next) { timer = setTimeout(next, GAP_MS); }
   });
 }
 
 /* ---------- init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   // Each step is independent; one failure shouldn't take down the others.
-  const steps = [initTheme, renderProjects, renderSkills, initReveal, initNav, initMenu, initClock, initGlobe];
+  const steps = [initTheme, renderProjects, renderSkills, initReveal, initNav, initMenu, initClock, initTerm];
   for (const step of steps) {
     try { step(); } catch (err) { console.error(step.name + " failed:", err); }
   }

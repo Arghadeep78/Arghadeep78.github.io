@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#EEE9DF" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#12181F" media="(prefers-color-scheme: dark)" />
-<title>Arghadeep Ghosh — Software Developer</title>
+<meta name="theme-color" content="#E9EFF6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#05080F" media="(prefers-color-scheme: dark)" />
+<title>Arghadeep Ghosh</title>
 <meta name="description" content="Software developer and AI/ML enthusiast at IIT Kharagpur, building backend systems, distributed infrastructure, and AI agents." />
 
 <meta property="og:type" content="website" />
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/styles.css" />
+<link rel="stylesheet" href="assets/styles.css?v=2" />
 <link rel="canonical" href="https://arghadeep.me/" />
 </head>
 <body class="page-home">
@@ -41,7 +41,9 @@
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="brand" href="" aria-label="Home">
-      <span class="brand-mark">AG</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="brand-mark-svg" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7.5 11 12l-5 4.5"/><path d="M13 16.5h5"/></svg>
+      </span>
       <span class="brand-name">Arghadeep Ghosh</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -81,12 +83,17 @@
     <article class="bx bx-hero">
       <div class="bx-meta">
         <span class="clock" id="clock">--:--</span>
-        <span class="loc">Kharagpur, India</span>
+        <span class="loc"><strong>Kolkata</strong>, India</span>
       </div>
+      <p class="bx-tag bx-tag-top">B.Tech in <strong>Chemical Engineering</strong> and M.Tech in <strong>Finance</strong> at IIT Kharagpur,</p>
       <h1 class="bx-name">Arghadeep Ghosh</h1>
-      <p class="bx-tag">B.Tech in <strong>Chemical Engineering</strong> and M.Tech in <strong>Finance</strong> at IIT Kharagpur, specializing in <strong>backend systems</strong> and <strong>AI</strong>.</p>
+      <p class="bx-tag bx-tag-bottom">specializing in <strong>backend systems</strong> and <strong>AI</strong>.</p>
+      <p class="hero-quote">"The function of good software is to make the complex appear simple." <span>— Grady Booch</span></p>
       <a class="pill-link" href="about/">about <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-      <canvas class="globe-canvas" id="globe" aria-hidden="true"></canvas>
+      <div class="term" id="term" aria-hidden="true">
+        <div class="term-bar"><span></span><span></span><span></span></div>
+        <div class="term-body"><span id="termLine"></span><span class="term-caret"></span></div>
+      </div>
     </article>
 
     <!-- experience -->
@@ -123,7 +130,7 @@
     <!-- open source / github -->
     <article class="bx bx-os">
       <a class="bx-cover" href="https://github.com/Arghadeep78/mini-redis-server" target="_blank" rel="noopener" aria-label="mini-redis-server on GitHub"></a>
-      <span class="bx-kicker">Open Source</span>
+      <span class="bx-kicker">Standouts</span>
       <h2 class="bx-h">mini-redis-server</h2>
       <p class="bx-sub"><b>C++17</b> · built from scratch</p>
       <svg class="bx-gh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
@@ -169,14 +176,16 @@
 
     <!-- resume -->
     <article class="bx bx-resume">
-      <div class="res-text">
-        <span class="bx-kicker">Document</span>
-        <h2 class="bx-h">Résumé</h2>
-        <p class="bx-sub">PDF · opens in new tab</p>
-      </div>
-      <div class="doc" aria-hidden="true">
-        <span class="doc-line w60"></span><span class="doc-line"></span><span class="doc-line"></span>
-        <span class="doc-line w80"></span><span class="doc-dot"></span>
+      <span class="bx-kicker">Document</span>
+      <div class="res-row">
+        <div class="res-text">
+          <h2 class="bx-h">Résumé</h2>
+          <p class="bx-sub">PDF · opens in new tab</p>
+        </div>
+        <div class="doc" aria-hidden="true">
+          <span class="doc-line w60"></span><span class="doc-line"></span><span class="doc-line"></span>
+          <span class="doc-line w80"></span><span class="doc-dot"></span>
+        </div>
       </div>
       <a class="bx-cover" href="Resume.pdf" target="_blank" rel="noopener" aria-label="Open résumé (PDF)"></a>
     </article>
@@ -227,6 +236,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js"></script>
+<script src="assets/main.js?v=2"></script>
 </body>
 </html>
