@@ -81,7 +81,7 @@ def fix_links(html, slug):
     p = prefix(slug)
     html = html.replace('href="assets/', f'href="{p}assets/')
     html = html.replace('src="assets/', f'src="{p}assets/')
-    html = html.replace('href="Resume.pdf"', f'href="{p}Resume.pdf"')
+    html = html.replace('href="Arghadeep-Ghosh-Resume.pdf"', f'href="{p}Arghadeep-Ghosh-Resume.pdf"')
     # Cross-section anchors become page links.
     for k, _ in NAV_ITEMS:
         html = html.replace(f'href="#{k}"', f'href="{p}{k}/"')

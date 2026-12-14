@@ -20,7 +20,7 @@ assets/styles.css     design system (colors, layout, responsive, dark mode)
 assets/main.js        project + skill data, scroll reveals, theme toggle, nav
 assets/logo.svg       favicon
 assets/images/        your photos — see assets/images/README.md
-Resume.pdf            linked from the "Résumé" button in the nav
+Arghadeep-Ghosh-Resume.pdf            linked from the "Résumé" button in the nav
 ```
 
 ## Editing content
